@@ -1,16 +1,22 @@
 import express from 'express'
-import dotenv from 'dotenv'
+import {connectDB,connection} from './config/db.js'
 
 
 let app = express();
-dotenv.config();
+
 let port = process.env.PORT || 5000;
 
-app.use("/",(req,res)=>{
+app.use("/", (req, res) => {
     res.send("Hello dost");
 })
 
-app.listen(port,()=>{
-    console.log(`server started at http://localhost:${port}`);
-});
+let scanDb = async () => {
+    await connectDB();
+    await connection.sync({ alter: true });
+    app.listen(port, () => {
+        console.log(`server started at http://localhost:${port}`);
+    });
+}
+
+scanDb();
 
